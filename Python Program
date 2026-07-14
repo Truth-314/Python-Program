@@ -1,0 +1,142 @@
+"""Aim is to display Meet and Join of elements of $Z2byZ2^l$
+Here there are 3 types of subgroups
+1. A[2,2^i] ; 0 <= i <= l-1
+2. <(0,2^i)> ; 0 <= i <= l-1
+3. <(1,2^i)> ; 0 <= i <= l-1 """
+Menu = """There are 6 cases to find Meet and Join
+1. Case i: Meet and Join of Type 1 with Type 1. That is A[2,2^i] and A[2,2^j]
+2. Case ii: Meet and Join of Type 2 with Type 2. That is <(0,2^i)> and <(0,2^j)>
+3. Case iii: Meet and Join of Type 3 with Type 3. That is <(1,2^i)> and <(1,2^j)>
+4. Case iv: Meet and Join of Type 1 with Type 2. That is A[2,2^i] and <(0,2^j)>
+5. Case v: Meet and Join of Type 1 with Type 3. That is A[2,2^i] and <(1,2^j)>
+6. Case vi: Meet and Join of Type 3 with Type 2. That is <(0,2^i)> and <(1,2^j)>
+"""
+
+def display_menu():
+    """Displays the menu options to the user."""
+    print("\n--- Menu ---\n")
+    print(Menu)
+    print("7. Exit")
+
+def perform_case_1():
+    """Function to execute when case 1 is chosen."""
+    print("You selected Case 1. That is Meet and Join of A[2,2^i] and A[2,2^j]\n")
+    l=int(input("Enter the value of l in Z_2 by Z_l"))
+    i=int(input("Enter Value of i between 0 and l-1"))
+    j=int(input("Enter Value of j between 0 and l-1"))
+
+    m=min(i,j)
+    M=max(i,j)
+    print("Meet is A[2,2^",m,"]")
+    print("Join is A[2,2^",M,"]")
+    
+
+def perform_case_2():
+    """Function to execute when case 2 is chosen."""
+    print("You selected Case 2. That is Meet and Join of <(0,2^i)> and <(0,2^j)>")
+    l=int(input("Enter the value of l in Z_2 by Z_l"))
+    i=int(input("Enter Value of i between 0 and l-1"))
+    j=int(input("Enter Value of j between 0 and l-1"))
+
+    m=min(i,j)
+    M=max(i,j)
+    
+    print("Meet is <(0,2^",M,")>")
+    print("Join is <(0,2^",m,")>")
+
+def perform_case_3():
+    """Function to execute when case 3 is chosen."""
+    print("You selected Case 3. That is Meet and Join <(1,2^i)> and <(1,2^j)>")
+    l=int(input("Enter the value of l in Z_2 by Z_l"))
+    i=int(input("Enter Value of i between 0 and l-1"))
+    j=int(input("Enter Value of j between 0 and l-1"))
+
+    m=min(i,j)
+    M=max(i,j)
+
+    print("Meet is <(0,2^",M+1,")>")
+    print("Join is A[2,2^",l-m,"]")
+
+
+def perform_case_4():
+    """Function to execute when case 5 is chosen."""
+    print("You selected Case 5.That is Meet and Join A[2,2^i] and <(0,2^j)>")
+    l=int(input("Enter the value of l in Z_2 by Z_l"))
+    i=int(input("Enter Value of i between 0 and l-1"))
+    j=int(input("Enter Value of j between 0 and l-1"))
+
+    if i+j >= l:
+        print("Meet (Down) is <(0,2^",j,")>")
+        print("Join (Up) is A[2,2^",i,"]")
+        
+            
+    elif i+j < l:
+        print("Meet (Down) is <(0,2^",l-i,")>")
+        print("Join (Up) is A[2,2^",l-j,"]")
+        
+def perform_case_5():
+    """Function to execute when case 4 is chosen."""
+    print("You selected Case 4. That is Meet and Join A[2,2^i] and <(1,2^j)>")
+    l=int(input("Enter the value of l in Z_2 by Z_l"))
+    i=int(input("Enter Value of i between 0 and l-1"))
+    j=int(input("Enter Value of j between 0 and l-1"))
+
+    if i+j >= l:
+        print("Meet is <(1,2^",j,")>")
+        print("Join is A[2,2^",i,"]")    
+    elif i+j < l:
+        print("Meet is <(0,2^",l-i,")>")
+        print("Join is A[2,2^",l-j,"]")
+
+   
+
+def perform_case_6():
+    """Function to execute when case 6 is chosen."""
+    print("You selected Case 6. That is Meet and Join of <(0,2^i)> and <(1,2^j)>")
+    l=int(input("Enter the value of l in Z_2 by Z_l"))
+    i=int(input("Enter Value of i between 0 and l-1"))
+    j=int(input("Enter Value of j between 0 and l-1"))
+
+    if i<=j:
+        print("Meet (Down) is <(0,2^",j+1,")>")
+        print("Join (Up) is A[2,2^",l-i,"]")
+        
+            
+    elif i>j:
+        print("Meet (Down) is <(0,2^",i,")>")
+        print("Join (Up) is <(1,2^",j,")>")
+    
+
+
+def main():
+    """Main function to run the menu-driven program."""
+    
+    
+    while True:
+        display_menu()
+        choice = input("Enter your choice (1-7): ")
+        if choice == '7':
+            print("Exiting the Program. Have a Great time")
+            break  # Exit the while loop
+        else:
+            
+            
+            if choice == '1':
+                perform_case_1()
+            elif choice == '2':
+                perform_case_2()
+            elif choice == '3':
+                perform_case_3()
+            elif choice == '4':
+                perform_case_4()
+            elif choice == '5':
+                perform_case_5()
+            elif choice == '6':
+                perform_case_6()  
+            else:
+                print("Invalid choice! Please enter a number between 1 and 7.")
+
+if __name__ == "__main__":
+    main()
+
+
